@@ -1,0 +1,45 @@
+name: Publish npm Packages
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    tags:
+      - "v*"
+      - "packages-v*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  test-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Run SDK tests and npm pack dry-runs
+        run: node --test test/packages.test.mjs
+
+      - name: Publish packages to npm with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "NPM_TOKEN secret is not configured on kilnvm/sdks yet."
+            echo "Create an npm automation token and run: gh secret set NPM_TOKEN --repo kilnvm/sdks"
+            exit 0
+          fi
+          for dir in kilnvm-embed kilnvm-react docusaurus-plugin-kilnvm; do
+            echo "Publishing $dir with npm provenance..."
+            npm --prefix "$dir" publish --access public --provenance
+          done
