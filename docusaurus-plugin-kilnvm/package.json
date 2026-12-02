@@ -1,0 +1,39 @@
+{
+  "name": "docusaurus-plugin-kilnvm",
+  "version": "0.1.0",
+  "description": "Docusaurus v2 and v3 plugin that injects KilnVM live Linux terminal embed support across docs pages.",
+  "keywords": [
+    "kilnvm",
+    "docusaurus",
+    "docusaurus-plugin",
+    "terminal",
+    "sandbox",
+    "docs"
+  ],
+  "homepage": "https://kilnvm.dev/integrations/docusaurus",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kilnvm/sdks.git",
+    "directory": "docusaurus-plugin-kilnvm"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.cjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.cjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.cjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false
+}
