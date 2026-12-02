@@ -1,6 +1,6 @@
 {
   "name": "kilnvm-embed",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Zero-dependency JS and TypeScript helper for embedding KilnVM live Linux terminal sandboxes inside documentation and tutorials.",
   "keywords": [
     "kilnvm",

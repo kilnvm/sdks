@@ -1,6 +1,6 @@
 {
   "name": "kilnvm-react",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "SSR-safe React components for embedding KilnVM live Linux terminal sandboxes in Nextra, Fumadocs, Docusaurus, and Next.js.",
   "keywords": [
     "kilnvm",

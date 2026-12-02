@@ -1,6 +1,6 @@
 {
   "name": "docusaurus-plugin-kilnvm",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Docusaurus v2 and v3 plugin that injects KilnVM live Linux terminal embed support across docs pages.",
   "keywords": [
     "kilnvm",
