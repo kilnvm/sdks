@@ -35,11 +35,16 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-            echo "NPM_TOKEN secret is not configured on kilnvm/sdks yet."
-            echo "Create an npm automation token and run: gh secret set NPM_TOKEN --repo kilnvm/sdks"
-            exit 0
+            echo "NPM_TOKEN secret is not configured on kilnvm/sdks."
+            exit 1
           fi
           for dir in kilnvm-embed kilnvm-react docusaurus-plugin-kilnvm; do
-            echo "Publishing $dir with npm provenance..."
-            npm --prefix "$dir" publish --access public --provenance
+            pkg_name=$(node -e "console.log(require('./' + process.argv[1] + '/package.json').name)" "$dir")
+            pkg_ver=$(node -e "console.log(require('./' + process.argv[1] + '/package.json').version)" "$dir")
+            if npm view "${pkg_name}@${pkg_ver}" version >/dev/null 2>&1; then
+              echo "Skipping ${pkg_name}@${pkg_ver}: already published on npm."
+              continue
+            fi
+            echo "Publishing ${pkg_name}@${pkg_ver} from ${dir} with npm provenance..."
+            (cd "$dir" && npm publish --access public --provenance)
           done
