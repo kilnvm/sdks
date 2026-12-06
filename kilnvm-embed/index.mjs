@@ -3,7 +3,15 @@ const HEX_FIELDS = ["accent", "bg", "surface", "fg", "border"];
 
 function cleanOrigin(rawHost) {
   const base = typeof rawHost === "string" && rawHost.trim() ? rawHost.trim() : DEFAULT_HOST;
-  return base.replace(/\/+$/, "");
+  try {
+    const parsed = new URL(base);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return DEFAULT_HOST;
+    }
+    return base.replace(/\/+$/, "");
+  } catch {
+    return DEFAULT_HOST;
+  }
 }
 
 function normalizeHex(raw) {

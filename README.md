@@ -84,12 +84,22 @@ See all component props in [`kilnvm-react`](./kilnvm-react) or programmatic DOM/
 
 ## Sync Labs & Container Images from CI
 
-For declarative `kiln.yaml` step-by-step interactive labs and automatic image rebuilds on release tags, see [`kilnvm/sync-action`](https://github.com/kilnvm/sync-action).
+For declarative `kiln.yaml` step-by-step interactive labs and automatic image rebuilds on release tags, see [`kilnvm/sync-action`](https://github.com/kilnvm/sync-action) and zero-config PR previews via [`kilnvm/pr-sandbox-action`](https://github.com/kilnvm/pr-sandbox-action).
+
+## Hosted MCP Server (`dev.kilnvm/devsecops-sandbox`)
+
+KilnVM exposes a Streamable-HTTP MCP server at `https://api.kilnvm.dev/mcp` ([`server.json`](./server.json)):
+
+- `list_toolkits` (free unauthenticated discovery of 30+ preloaded offline CLI toolkits)
+- `run_cli_sandbox` (requires `Authorization: Bearer kvm_live_...` key)
+- `lint_or_audit_spec` (requires `Authorization: Bearer kvm_live_...` key)
+
+See https://kilnvm.dev/mcp for MCP client configs and API key setup.
 
 ## Free Tier & Isolation
 
-- Every session boots in an isolated non-root (`uid=1000`) `linux/amd64` microVM with outbound egress disabled by default (HTTPS allowlists available on Scale).
-- KilnVM's Free forever tier gives solo developers and open-source projects 300 sessions per month, 2 concurrent sandboxes, and 1 custom Dockerfile environment with no credit card required ([kilnvm.dev/#pricing](https://kilnvm.dev/#pricing)).
+- Every session boots in an isolated non-root (`uid=1000`) `linux/amd64` microVM with outbound egress disabled by default (HTTPS allowlists available on Pro up to 2 hostnames and Scale up to 20 hostnames).
+- KilnVM's Free forever tier gives solo developers and open-source projects 100 sessions per month, 2 concurrent sandboxes, and 1 custom Dockerfile environment with no credit card required ([kilnvm.dev/#pricing](https://kilnvm.dev/#pricing)).
 
 ## License
 

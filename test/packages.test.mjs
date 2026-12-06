@@ -201,6 +201,37 @@ test("docusaurus-plugin-kilnvm returns valid injectHtmlTags in ESM + CJS", async
   }
 });
 
+test("kilnvm-embed, kilnvm-react, and docusaurus-plugin-kilnvm reject non-HTTP hosts and include use client", async () => {
+  const embedEsm = await import("../kilnvm-embed/index.mjs");
+  const embedCjs = require("../kilnvm-embed/index.cjs");
+  assert.equal(embedEsm.buildKilnEmbedUrl({ host: "javascript:alert(1)" }).startsWith("https://kilnvm.dev/embed?"), true);
+  assert.equal(embedCjs.buildKilnEmbedUrl({ host: "data:text/html,foo" }).startsWith("https://kilnvm.dev/embed?"), true);
+
+  const docusaurusEsm = await import("../docusaurus-plugin-kilnvm/index.mjs");
+  const docusaurusCjs = require("../docusaurus-plugin-kilnvm/index.cjs");
+  assert.equal(
+    docusaurusEsm.default({}, { host: "javascript:alert(1)" }).injectHtmlTags().headTags[0].attributes.src,
+    "https://kilnvm.dev/kilnvm-embed.js"
+  );
+  assert.equal(
+    docusaurusCjs({}, { host: "ftp://bad.example" }).injectHtmlTags().headTags[0].attributes.src,
+    "https://kilnvm.dev/kilnvm-embed.js"
+  );
+
+  for (const rel of ["kilnvm-react/index.mjs", "kilnvm-react/index.cjs"]) {
+    const content = fs.readFileSync(path.join(PACKAGES_DIR, rel), "utf8");
+    assert.equal(content.startsWith('"use client";'), true, `${rel} must start with "use client";`);
+  }
+
+  for (const rel of ["README.md", "kilnvm-embed/README.md", "kilnvm-react/README.md", "docusaurus-plugin-kilnvm/README.md"]) {
+    const text = fs.readFileSync(path.join(PACKAGES_DIR, rel), "utf8");
+    assert.equal(text.includes("300 sessions"), false, `${rel} still contains stale 300 sessions`);
+    if (rel !== "README.md") {
+      assert.equal(text.includes("(../") || text.includes("(./LICENSE)"), false, `${rel} contains relative link broken on npm`);
+    }
+  }
+});
+
 test("packages/ files contain zero em dashes and pass npm pack --dry-run", () => {
   const emDashRe = new RegExp("\\u2014|&md" + "ash;|&#82" + "12;", "i");
   const walk = (dir) => {

@@ -92,7 +92,7 @@ Two helpful Docusaurus details:
 
 ### Optional: Typed React components
 
-If you prefer JSX props over `data-kilnvm-*` DOM attributes, install [`kilnvm-react`](../kilnvm-react) alongside or instead of this plugin:
+If you prefer JSX props over `data-kilnvm-*` DOM attributes, install [`kilnvm-react`](https://www.npmjs.com/package/kilnvm-react) alongside or instead of this plugin:
 
 ```tsx
 import { KilnRunButton, KilnSandbox } from "kilnvm-react";
@@ -144,10 +144,10 @@ import { KilnRunButton, KilnSandbox } from "kilnvm-react";
 
 ## Security, Fallbacks & Free Tier
 
-- **Container isolation:** Sandboxes run as unprivileged `uid=1000` inside `/workspace`, with outbound container networking disabled by default unless allowlisted on Scale.
+- **Container isolation:** Sandboxes run as unprivileged `uid=1000` inside `/workspace`, with outbound container networking disabled by default unless allowlisted on Pro (up to 2 HTTPS hostnames) or Scale (up to 20 HTTPS hostnames).
 - **Graceful capacity fallback:** If concurrent slots are full or your workspace hits its monthly quota, the terminal card renders a copyable local CLI snippet (`data-kilnvm-fallback-cmd`, `data-kilnvm-cmd`, or your first starter file) instead of a broken frame.
-- **Free forever tier:** Solo developers and open-source docs get 300 sessions per month, 2 concurrent sandboxes, and 1 custom Dockerfile environment with no credit card required ([pricing](https://kilnvm.dev/#pricing)).
+- **Free forever tier:** Solo developers and open-source docs get 100 sessions per month, 2 concurrent sandboxes, and 1 custom Dockerfile environment with no credit card required ([pricing](https://kilnvm.dev/#pricing)).
 
 ## License
 
-MIT ([./LICENSE](./LICENSE))
+MIT ([LICENSE](https://github.com/kilnvm/sdks/blob/main/LICENSE))

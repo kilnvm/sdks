@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.kilnvm/devsecops-sandbox",
+  "title": "KilnVM DevSecOps & CLI MicroVM Sandbox",
+  "description": "Run 30+ pre-installed DevSecOps, OpenAPI, Rego, AST & SQL CLIs in isolated Linux microVMs.",
+  "version": "1.0.1",
+  "websiteUrl": "https://kilnvm.dev/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.kilnvm.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer kvm_live_... API key for run_cli_sandbox and lint_or_audit_spec (free list_toolkits needs no auth).",
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://kilnvm.dev/kilnvm-avatar.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/kilnvm/sdks",
+    "source": "github",
+    "id": "1480753672"
+  }
+}

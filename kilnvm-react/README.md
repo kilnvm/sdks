@@ -48,7 +48,7 @@ export function QuickstartDemo() {
 }
 ```
 
-If you are using Next.js App Router, add `"use client";` at the top of a small wrapper component file so `onClick` handlers or dynamic state work in Server Component pages.
+`kilnvm-react` (`>=1.0.1`) includes the `"use client";` directive out of the box for Next.js App Router, Nextra, and Fumadocs Server Component pages. If your wrapper passes custom `onClick` handlers or dynamic props, mark that wrapper file `"use client";` as well.
 
 ## Props Reference
 
@@ -87,10 +87,10 @@ If you are using Next.js App Router, add `"use client";` at the top of a small w
 
 ## Isolation, Fallbacks & Free Tier
 
-- **Isolated Linux containers:** Sessions run as non-root `uid=1000` in `/workspace` with outbound container egress disabled by default (HTTPS allowlists available on Scale).
+- **Isolated Linux containers:** Sessions run as non-root `uid=1000` in `/workspace` with outbound container egress disabled by default (HTTPS allowlists available on Pro up to 2 hostnames and Scale up to 20 hostnames).
 - **No dead embed frames:** When concurrent limits or monthly quotas fill up, the card shows a clean copy-command fallback (`fallbackCmd` or `cmd`) so readers can still run the example locally.
-- **Free forever plan:** 300 sessions per month, 2 concurrent sandboxes, and 1 custom Dockerfile image with no credit card required ([kilnvm.dev/#pricing](https://kilnvm.dev/#pricing)).
+- **Free forever plan:** 100 sessions per month, 2 concurrent sandboxes, and 1 custom Dockerfile image with no credit card required ([kilnvm.dev/#pricing](https://kilnvm.dev/#pricing)).
 
 ## License
 
-MIT ([./LICENSE](./LICENSE))
+MIT ([LICENSE](https://github.com/kilnvm/sdks/blob/main/LICENSE))

@@ -110,8 +110,8 @@ embedApi?.mountAll();
 
 Pass `project: "demo"` while prototyping locally (`localhost:3000`, `localhost:5173`, `localhost:8000`) to test the full terminal flow without an account. When ready for your own CLI image, create a workspace at https://kilnvm.dev/dashboard and add your docs origin under **Allowed Docs Origins**.
 
-The Free forever plan includes 300 sessions per month, 2 concurrent sandboxes, and 1 custom Dockerfile environment with no credit card required ([kilnvm.dev/#pricing](https://kilnvm.dev/#pricing)).
+The Free forever plan includes 100 sessions per month, 2 concurrent sandboxes, and 1 custom Dockerfile environment with no credit card required ([kilnvm.dev/#pricing](https://kilnvm.dev/#pricing)). Outbound HTTPS allowlists are available on Pro (up to 2 hostnames) and Scale (up to 20 hostnames).
 
 ## License
 
-MIT ([./LICENSE](./LICENSE))
+MIT ([LICENSE](https://github.com/kilnvm/sdks/blob/main/LICENSE))
